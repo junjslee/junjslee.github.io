@@ -80,3 +80,18 @@ test('the static introduction describes current studies and past research', () =
   assert.match(home, /AI agents/)
   assert.doesNotMatch(home, /radiology resident|cases it missed|14 clinicians|Research Intern @/i)
 })
+
+test('the reading view and research index explain the work without requiring the drawer', () => {
+  const research = html('research/')
+  assert.match(research, /Reading view/)
+  assert.doesNotMatch(research, /Full Profile|Two papers could report/)
+  const entries = research.split('<main')[1].split('</main>')[0]
+  assert.match(entries, /metabolite/i)
+  assert.match(entries, /receptor/i)
+  assert.match(entries, /RAD-DINO with LoRA/)
+  assert.match(entries, /batch sampler/)
+  assert.match(entries, /0\.948/)
+  assert.match(entries, /11 other hospitals/)
+  assert.match(entries, /52%/)
+  assert.match(entries, /Radiology residents accepted 52%/i)
+})

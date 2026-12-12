@@ -5,12 +5,12 @@ export const profile = {
   portrait: '/images/devils-lake-900.jpg',
   headline: 'Biomedical AI research & software',
   studies: 'Finance + Data Science · UIUC ’27',
-  background: 'I grew up in Seoul and Saratoga, California. I build software and study how people use AI in medicine and research.',
+  background: 'I study how people make decisions with AI and build tools that let them question the answers they get.',
   bio: [
     'I grew up in Seoul and Saratoga, California. I’m studying Finance + Data Science at the University of Illinois Urbana-Champaign, with a minor in Computer Science.',
-    'I like building software for people I work with. During my military service in Korea, I wrote an app my battalion used to organize 32 events.',
-    'At Asan Medical Center, I studied how AI influences clinical judgment. At Harvard Medical School and Massachusetts General Hospital, I built BiomeTrail, a knowledge graph that helps researchers explore how gut microbes affect human health.',
-    'I’m interested in how people can check the work of AI agents, especially when writing code or making sense of scientific papers. Outside of work, I play soccer and DJ as SEØNG.',
+    'I often think I understand something until I try to build it. Writing code makes me spell out my assumptions. Watching someone else use it shows me which ones I didn’t know I was making.',
+    'During my military service in Korea, I could sit down with the soldiers who used the software I wrote. That interest in how people use tools took me into clinical AI at Asan Medical Center. At Harvard Medical School and Massachusetts General Hospital, I built BiomeTrail to help researchers trace how gut microbes might influence disease.',
+    'One question follows me from medical imaging to the AI agents I use to write code. If we learn by doing, how do we develop the judgment to check work we’ve handed off?',
   ],
   email: 'junseong.lee652@gmail.com',
   links: {
@@ -47,27 +47,27 @@ export const education = {
 
 export const roles: Role[] = [
   {
-    title: 'AI / ML Research Intern',
+    title: 'AI Research Intern',
     org: 'Harvard Medical School and Massachusetts General Hospital · LMIC',
     orgHref: 'https://lmic.mgh.harvard.edu/',
     note: 'PI: Synho Do',
     dates: 'May 2026 – Aug 2026',
     location: 'Boston, MA',
     bullets: [
-      'I built BiomeTrail’s extraction pipeline and its 3D interface. The pipeline screened over 240,000 papers and linked 162,000 relationships in Neo4j to their sources.',
-      'I was first author on two papers accepted for poster presentation at NeurIPS 2026 workshops.',
+      'I built BiomeTrail from the literature search through the interactive 3D explorer. The pipeline screened over 240,000 papers, matched biological terms to standard identifiers and checked each proposed relationship against its source sentence.',
+      'I evaluated which evidence the pipeline lost during filtering and how to answer questions without losing the source of each claim. Both studies were accepted as first-author posters at NeurIPS 2026 workshops.',
     ],
   },
   {
-    title: 'AI Research Engineer Intern',
+    title: 'AI Research Engineer',
     org: 'MI2RL, Asan Medical Center',
     orgHref: 'https://www.mi2rl.co/',
-    note: 'PI: Namkug Kim',
+    note: 'Intern through Aug 2025 · PI: Namkug Kim',
     dates: 'Feb 2025 – Feb 2026',
     location: 'Seoul, South Korea',
     bullets: [
-      'I developed a model for detecting neonatal pneumoperitoneum and evaluated it on radiographs from 11 hospitals.',
-      'I led the modeling and analysis for our study of 1,750 diagnostic decisions, published in npj Digital Medicine. I also built a training sandbox for clinicians.',
+      'I adapted RAD-DINO with LoRA for neonatal pneumoperitoneum detection. With a custom batch sampler, the model’s external AUROC improved from 0.916 to 0.948.',
+      'I co-designed a crossover study with 14 clinicians and analyzed 1,750 decisions to measure how expertise affects reliance on AI. I was first author on the npj Digital Medicine paper and built a sandbox where trainees can practice challenging AI advice.',
       'In a separate project, I combined 3D CT scans and clinical data to model survival after liver transplantation.',
     ],
   },
@@ -79,7 +79,7 @@ export const roles: Role[] = [
     dates: 'Dec 2025 – May 2026',
     location: 'Urbana, IL',
     bullets: [
-      'I designed Gaze-VQA around four tasks, from identifying a person’s gaze target to deciding what they could see from another angle.',
+      'I designed Gaze-VQA to test whether vision-language models can follow a person’s gaze across camera views. I built the benchmark and scoring system around four tasks, including what someone can see from a given viewpoint.',
     ],
   },
   {
@@ -88,7 +88,7 @@ export const roles: Role[] = [
     dates: 'Oct 2023 – Apr 2025',
     location: 'Camp Humphreys, South Korea',
     bullets: [
-      'I led 12 soldiers, supported our network during joint exercises and wrote the web app we used to run battalion events.',
+      'I led 12 soldiers and served as a liaison between U.S. and Korean commands. I also built a registration app that my battalion used to organize 32 events for more than 800 participants.',
     ],
   },
 ]

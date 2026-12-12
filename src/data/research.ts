@@ -5,6 +5,7 @@ export interface ResearchEntry {
   venue: string
   kind: string
   summary?: string
+  details?: string[]
   doi?: string
   links?: { label: string; href: string }[]
   outputs?: { title: string; venue: string; label: string; href: string }[]
@@ -15,12 +16,15 @@ export interface ResearchEntry {
 
 export const researchEntries: ResearchEntry[] = [
   {
-    title: 'BiomeTrail: a provenance-gated biomedical knowledge graph',
+    title: 'BiomeTrail: tracing how gut microbes may influence human disease',
     shortTitle: 'BiomeTrail',
     venue: 'MGH & Harvard Medical School',
     year: '2026',
     kind: 'Two first-author NeurIPS workshop posters',
-    summary: 'Two papers could report opposite effects for the same molecule. My first graph made it hard to tell why, so I redesigned BiomeTrail to show each study’s conditions and original passages side by side.',
+    summary: 'How might a gut microbe contribute to disease? The answer can span several papers. One identifies a metabolite the microbe produces, another describes the receptor it activates, and a third links that receptor to a disease pathway.',
+    details: [
+      'I built BiomeTrail to connect those steps in a searchable knowledge graph. Researchers can trace a proposed mechanism back to the evidence for each link and see where studies disagree. I also studied how to catch valid evidence that automated filters discard before it reaches the graph.',
+    ],
     links: [{ label: 'BiomeTrail', href: 'https://biometrail.com' }],
     outputs: [
       {
@@ -42,11 +46,15 @@ export const researchEntries: ResearchEntry[] = [
   },
   {
     title: 'Expertise modulates automation bias and sentinel behavior in human-AI collaborative diagnosis of neonatal pneumoperitoneum',
-    shortTitle: 'Automation bias in neonatal diagnosis',
+    shortTitle: 'AI-assisted diagnosis in the NICU',
     year: '2026',
     kind: 'First-author publication',
     venue: 'npj Digital Medicine',
-    summary: 'We compared 1,750 decisions by 14 clinicians reading neonatal X-rays. I analyzed how experience shaped their response to correct and incorrect AI recommendations.',
+    summary: 'A model can score well on a test set and still lead a clinician astray. We studied this risk in the diagnosis of neonatal pneumoperitoneum, where free air in a newborn’s abdomen can signal a bowel perforation.',
+    details: [
+      'I fine-tuned RAD-DINO with LoRA to detect free air on X-rays and designed a batch sampler that showed the model rare cases more often. It achieved an AUROC of 0.948 on 125 X-rays from 11 other hospitals.',
+      'In a retrospective study, 14 clinicians read X-rays unaided, with the reliable model, or with a model trained to make systematic errors. Radiology residents accepted 52% of the reliable model’s incorrect suggestions. That’s why we need to evaluate the clinician and AI together, especially on the cases the model gets wrong.',
+    ],
     doi: '10.1038/s41746-026-03399-3',
     links: [
       { label: 'Code', href: 'https://github.com/junjslee/neonatal-ai-reliability' },

@@ -69,7 +69,7 @@ const ContentPageLayout: React.FC<ContentPageLayoutProps> = ({
       <main className="document index-page">
         <nav className="links" aria-label="Site sections">
           <Link href="/">{SITE_NAME}</Link>
-          <Link href="/?view=profile">Full Profile</Link>
+          <Link href="/?view=profile">Reading view</Link>
           <Link href="/research/">Research</Link>
           <Link href="/projects/">Projects</Link>
         </nav>

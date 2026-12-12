@@ -30,3 +30,7 @@ Remove the manual lighting UI and override logic. Align profile copy with Jun’
 ## Personal introduction and photo
 
 Replace the clinical case narrative with a personal introduction covering background, work, research and interests. Keep study methods on the research page. Check portrait and icon references across the current repository, static export and mobile. Trim excess background in the display frame, remove metadata and verify desktop and phone layouts. Omit the enlargement option.
+
+## Research narrative and reading view
+
+Use the LinkedIn Experience descriptions, workshop abstracts, journal paper and historical about.txt copy to explain the central research questions, findings and motivation. Give both formats equal standing. Keep section navigation and the lab switch visible from the top of the reading layout, preserve the current section when switching and respect reduced motion. Verify deep links, browser history, portrait and landscape navigation, and print.

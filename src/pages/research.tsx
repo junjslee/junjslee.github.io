@@ -61,7 +61,7 @@ const ResearchPage: NextPage = () => {
       description="Research by Junseong Lee: BiomeTrail (two NeurIPS 2026 workshop posters), neonatal pneumoperitoneum human-AI study, and medical imaging publications."
       canonicalPath="/research/"
       heading="Research"
-      intro="Clinical AI reliability, medical imaging and biomedical knowledge graphs."
+      intro="I study how clinicians make decisions with AI and how researchers can trace a proposed biological mechanism across many papers."
       socialImage="/images/projects/biometrail-card.jpg"
       socialImageAlt="The BiomeTrail knowledge-graph interface showing an edge and its source evidence."
       jsonLd={[jsonLd, ...papersJsonLd, breadcrumbs]}

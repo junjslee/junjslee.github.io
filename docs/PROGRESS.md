@@ -256,3 +256,10 @@ archived or discarded this sweep — `archive/writing/post-1.md` was added earli
 - Switched to a single metadata-free Devil’s Lake web image, framed to keep the overlook and lake visible. There is no expansion control or separate large asset.
 - Replaced the desktop favicon, browser fallback and Apple touch icon with a sprout in a flask. Removed the previous face icons and portraits from the current tree. Historical commits remain intact.
 - Lint, TypeScript, production export and six export tests passed. Verified the portrait in desktop and mobile layouts and checked that Chromium prints the profile on four pages in both Letter and A4.
+
+### 2026-12-12 — Research explanations and Reading view
+
+- Reviewed Jun’s LinkedIn Experience entries, historical about.txt content, both NeurIPS abstracts and the npj Digital Medicine paper. Reframed the biography around learning by building and how people develop independent judgment.
+- BiomeTrail now describes evidence for proposed mechanisms across papers. The NICU summary includes model training, external validation, the retrospective reader study and the specific subgroup that accepted incorrect suggestions.
+- Renamed Full Profile to Reading view. Its sticky navigation now precedes the banner. The Lab view control returns to the section being read. The URL aliases remain valid. Native view transitions respect reduced motion.
+- Checked all six sections, round trips to the second research article, keyboard interaction, the bottom of tall screens and mobile touch layouts in Chromium, Firefox and WebKit.

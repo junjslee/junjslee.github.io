@@ -36,15 +36,47 @@ function useDaylight() {
   return light
 }
 
-function FullProfile({ light, onSwitch }: { light: Light; onSwitch: () => void }) {
+function visibleSection() {
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+    // Several links may land at the same scroll offset on tall screens.
+    const target = sections.find(section => '#' + section.id === location.hash)
+    if (target && (document.getElementById(target.id)?.getBoundingClientRect().top ?? -1) >= 0) return target
+    return sections.at(-1)
+  }
+  return sections.findLast(section =>
+    (document.getElementById(section.id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * .35
+  )
+}
+
+function ReadingView({ light, onSwitch }: { light: Light; onSwitch: () => void }) {
+  const [current, setCurrent] = useState<Section>()
+  useEffect(() => {
+    const update = () => setCurrent(visibleSection())
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    window.addEventListener('hashchange', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('hashchange', update)
+    }
+  }, [])
+
   return (
     <main className="document academic">
+      <nav className="contents" aria-label="Reading view sections">
+        {sections.map(section => (
+          <a href={'#' + section.id} key={section.id} aria-current={current === section ? 'location' : undefined}>
+            {section.title}
+          </a>
+        ))}
+        <button className="control return" onClick={onSwitch} aria-label="Switch to lab view">
+          <Icon name="panel" />Lab view
+        </button>
+      </nav>
       <img className="banner" src={`/images/lab/lab-${light}.webp`} alt="Pixel art of Junseong’s lab" />
       <Profile academic />
-      <nav className="contents" aria-label="Sections">
-        {sections.map(section => <a href={'#' + section.id} key={section.id}>{section.title}</a>)}
-        <button className="control return" onClick={onSwitch}><Icon name="panel" />Interactive Lab</button>
-      </nav>
       {sections.map(({ id, title, Content }) => (
         <section key={id} id={id}>
           <h2>{title}</h2>
@@ -67,6 +99,8 @@ export default function Lab() {
   const closeButton = useRef<HTMLButtonElement>(null)
   const reopen = useRef<HTMLButtonElement>(null)
   const list = useRef<HTMLDivElement>(null)
+  const entryIndex = useRef(0)
+  const finishTransition = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     function sync() {
@@ -86,31 +120,57 @@ export default function Lab() {
   }, [])
 
   useEffect(() => {
-    if (view === 'academic' && location.hash) document.getElementById(active.id)?.scrollIntoView()
-    if (list.current) list.current.scrollTop = 0
+    const target = view === 'academic' ? document.getElementById(active.id) : list.current
+    const entry = entryIndex.current ? target?.querySelectorAll('article')[entryIndex.current] : null
+    entryIndex.current = 0
+    if (view === 'academic' && location.hash) {
+      (entry ?? target)?.scrollIntoView({ behavior: 'instant' })
+    } else if (list.current) {
+      const cards = list.current
+      cards.scrollTop = 0
+      if (entry) {
+        // On phones the page scrolls. On desktop only the drawer list scrolls.
+        if (getComputedStyle(cards).overflowY === 'visible') entry.scrollIntoView({ behavior: 'instant' })
+        else cards.scrollTop = entry.getBoundingClientRect().top - cards.getBoundingClientRect().top
+      }
+    }
+    // Let the browser capture the new view only after React has placed the target section.
+    finishTransition.current?.()
+    finishTransition.current = null
   }, [active, view])
 
   function switchView() {
-    const academic = view !== 'academic'
+    const reading = view === 'lab'
     const url = new URL(location.href)
-    if (academic) url.searchParams.set('view', 'profile')
+    const section = reading ? (collapsed ? undefined : active) : visibleSection()
+    if (reading) url.searchParams.set('view', 'profile')
     else url.searchParams.delete('view')
-    // Follow the selected tab into the full document and the visible section back to the lab.
-    if (academic) {
-      url.hash = collapsed ? '' : location.hash
-    } else {
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
-      const current = atEnd ? sections.at(-1) : sections.filter(section =>
-        (document.getElementById(section.id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * .35
-      ).at(-1)
-      setActive(current ?? sections[0])
-      url.hash = current?.id ?? sections[0].id
+    url.hash = section?.id ?? ''
+
+    // Both layouts render the same ordered articles. Keep the one being read in sight.
+    const source = reading ? list.current : section && document.getElementById(section.id)
+    const edge = reading ? source?.getBoundingClientRect().top : document.querySelector('.contents')?.getBoundingClientRect().bottom
+    const entries = Array.from(source?.querySelectorAll('article') ?? [])
+    const index = entries.findIndex(entry => entry.getBoundingClientRect().bottom > (edge ?? 0) + 32)
+
+    function change() {
+      entryIndex.current = Math.max(0, index)
+      history.pushState(null, '', url)
+      setActive(section ?? sections[0])
+      setCollapsed(!section)
+      setView(reading ? 'academic' : 'lab')
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      if (!reading && section) focusTab(section, false)
     }
-    history.pushState(null, '', url)
-    setView(academic ? 'academic' : 'lab')
-    setCollapsed(false)
-    window.scrollTo(0, 0)
-    if (!academic) focusTab(readSection())
+
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      change()
+      return
+    }
+    document.startViewTransition(() => new Promise<void>(resolve => {
+      finishTransition.current = resolve
+      change()
+    }))
   }
 
   function inspect(section: Section) {
@@ -120,14 +180,14 @@ export default function Lab() {
     focusTab(section)
   }
 
-  function focusTab(section: Section) {
+  function focusTab(section: Section, reset = true) {
     requestAnimationFrame(() => {
       const tab = document.getElementById('tab-' + section.id)
       tab?.focus({ preventScroll: true })
       if (tab && tab.getBoundingClientRect().bottom > window.innerHeight - 130) {
         tab.parentElement?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
       }
-      if (list.current) list.current.scrollTop = 0
+      if (reset && list.current) list.current.scrollTop = 0
     })
   }
 
@@ -137,7 +197,7 @@ export default function Lab() {
   }
 
   if (!view) return <StaticProfile />
-  if (view === 'academic') return <FullProfile light={light} onSwitch={switchView} />
+  if (view === 'academic') return <ReadingView light={light} onSwitch={switchView} />
 
   return (
     <main className={collapsed ? 'lab collapsed' : 'lab'} onKeyDown={event => {
@@ -167,11 +227,11 @@ export default function Lab() {
       </div>
       <div className="launcher glass">
         <button className="control" ref={reopen} onClick={() => inspect(active)}><Icon name="panel" />Open Portfolio</button>
-        <button className="control" onClick={switchView}><Icon name="book" />Full Profile</button>
+        <button className="control" onClick={switchView}><Icon name="book" />Reading view</button>
       </div>
       <aside className="drawer glass" aria-label="Portfolio">
         <div className="utilities">
-          <button className="control" onClick={switchView}><Icon name="book" />Full Profile</button>
+          <button className="control" onClick={switchView}><Icon name="book" />Reading view</button>
           <button ref={closeButton} className="collapse" onClick={collapse} aria-label="Collapse portfolio" title="Collapse portfolio (Esc)"><Icon name="close" /></button>
         </div>
         <Profile />

@@ -129,6 +129,7 @@ function ResearchList({ entries, compact }: { entries: ResearchEntry[]; compact:
       <h3>{compact ? entry.shortTitle ?? entry.title : entry.title}</h3>
       <div className="kind">{entry.kind}</div>
       {entry.summary && <p>{entry.summary}</p>}
+      {entry.details?.map(detail => <p key={detail}>{detail}</p>)}
       {entry.authors && (!compact || !entry.outputs) && <p className="byline">{entry.authors}</p>}
       {(entry.doi || entry.links) && <div className="links">
         {entry.doi && <External href={'https://doi.org/' + entry.doi}>{compact ? 'Publication' : entry.doi}</External>}

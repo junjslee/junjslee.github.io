@@ -11,7 +11,7 @@ npm ci
 npm run dev -- --hostname 127.0.0.1 --port 3002
 ```
 
-Open [the lab](http://127.0.0.1:3002/) or [Full Profile](http://127.0.0.1:3002/?view=profile). Both support `#research`, `#experience`, `#projects`, `#presentations`, `#education` and `#off-the-clock`. The previous `?view=academic` link still works.
+Open [the lab](http://127.0.0.1:3002/) or [Reading view](http://127.0.0.1:3002/?view=profile). Both support `#research`, `#experience`, `#projects`, `#presentations`, `#education` and `#off-the-clock`. The previous `?view=academic` link still works. The reading view keeps all six sections and the switch back to the lab at the top.
 
 ## Check the static export
 
@@ -28,7 +28,7 @@ Visit [the export](http://127.0.0.1:3001/) before publishing. The [Pages workflo
 
 Edit the typed files in `src/data/` for the profile, research, projects and mixes. The academic and industry PDFs live in `public/documents/`. Keep the legacy `Resume.pdf` URL available for existing bookmarks.
 
-The animated loops live under `public/images/wallpaper/`. The matching stills in `public/images/lab/` serve Full Profile and visitors who prefer reduced motion. Keep both sets aligned at 16:9. Each build replaces `out/`.
+The animated loops live under `public/images/wallpaper/`. The matching stills in `public/images/lab/` serve Reading view and visitors who prefer reduced motion. Keep both sets aligned at 16:9. Each build replaces `out/`.
 
 ## Typography
 
