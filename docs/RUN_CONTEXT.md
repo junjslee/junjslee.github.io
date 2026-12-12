@@ -1,49 +1,22 @@
-<!-- status: live · reviewed_as_of: 2026-12-12 · tool versions re-measured on this machine -->
-# Run Context
+<!-- status: live · reviewed_as_of: 2026-12-12 -->
+# Run context
 
-Last generated: `2026-09-22`
+## Build and preview
 
-## Local Machine
-- OS: macOS `15.7.7` (`24G720`)
-- CPU: `Apple M2`
-- Memory: `8 GB` unified memory
-- Architecture: `arm64`
-- Shell: `/bin/zsh`
+The local checkout uses Node 20.14.0, npm 10.7.0, Next.js 15.1.6 and TypeScript 5.7.3. On a fresh checkout, run `npm ci`. For development run `npm run dev -- --hostname 127.0.0.1 --port 3002`.
 
-## Local Tooling
-- Claude Code: `2.1.278`
-- Cursor: `3.18.9`
-- Git: `git version 2.45.2`
-- Node: `v20.14.0`
-- npm: `10.7.0`
+```sh
+npm run lint && npm run build
+npx tsc --noEmit
+node --test tests/export.test.mjs
+/Users/junlee/miniconda3/bin/python -m http.server 3001 --bind 127.0.0.1 -d out
+```
 
-## Python Runtime Policy
-- `agent-os` local Python work must run in Conda `base`.
-- Expected Conda root: `/Users/junlee/miniconda3`
-- Homebrew Python is not the supported runtime for `agent-os`.
+Use Conda base at `/Users/junlee/miniconda3` for local Python-backed agent-os work. The preview command serves [the export](http://127.0.0.1:3001/) until stopped. Reuse an existing preview if port 3001 is occupied by this checkout.
 
-## Practical Local Limits
-- This machine is well suited for editing, tests, small automation, and light inference.
-- Avoid assuming heavy local model inference, long training runs, or large data pipelines are practical.
-- Prefer remote GPUs or hosted APIs for heavy workloads.
+## Static assets and deployment
 
-## External Services And APIs
-- Fill in services used by this project.
-
-## Rate Limits And Policies
-- Fill in API limits, quotas, budgets, and retry rules here.
-
-## Local Vs Remote Execution
-- Run local editing, tests, documentation, and light automation here.
-- Push heavy experiments, training, and GPU-heavy loops to remote infrastructure.
-
-## Project-Specific Notes
-- The production build replaces out/. Keep live GIFs in public/images/wallpaper and stills in public/images/lab.
-- Run node --test tests/export.test.mjs after the static build. No test packages are required.
-- The local Playwright browsers can verify the exported site via a loopback-only server.
-
-## Frontend Dev Server
-- Start dev server: `npm run dev` (or `pnpm dev`, `bun dev`).
-- Always test the golden path in a browser before marking a UI task complete.
-- Check browser console for errors and failed network requests after every UI change.
-- Run `npm run build` and verify the build succeeds before any deployment.
+- `next.config.js` enables static export and trailing slashes. Each build replaces `out/`. Keep the deployable GIFs and stills in `public/images/wallpaper/` and `public/images/lab/`. The original JPEGs were preserved in `.omx/state/interactive-lab/wallpaper/` on this machine.
+- Fonts, PDFs and images ship with the export. The site uses no server-side API keys. The legacy `public/documents/Resume.pdf` matches the academic PDF.
+- [GitHub Actions](../.github/workflows/nextjs.yml) runs on every push to `main`, including documentation changes. It installs with npm, builds with Next.js and publishes `out/` to Pages.
+- For UI work, check the exported site in a real browser, including console errors and failed requests. Browser scripts in local OMX state depend on machine-specific tooling. The tracked export tests use Node’s built-in test runner.

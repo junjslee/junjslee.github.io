@@ -22,3 +22,4 @@ Append-only session ledger. Exactly one row per handoff.
 | E15 | 2026-12-12 | Removed the manual light switch, aligned profile and research copy with LinkedIn, and enlarged the portrait in both views. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
 | E16 | 2026-12-12 | Rewrote the personal introduction, reframed the hiking photo, removed enlargement and retired face icons on all routes. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
 | E17 | 2026-12-12 | Explained BiomeTrail and the NICU modeling and reader study, revised Jun’s introduction and added immediate Reading view navigation. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
+| E18 | 2026-12-12 | Verified the live release at d5a1c4e, removed five merged local branches, and reconciled all six project documents with the shipped site. | docs/NEXT_STEPS.md, docs/PROGRESS.md, docs/PLAN.md, docs/REQUIREMENTS.md, docs/RUN_CONTEXT.md |

@@ -1,8 +1,13 @@
 <!-- status: live · reviewed_as_of: 2026-12-12 · mandated by AGENTS.md -->
 # Progress
 
-## Last Updated
-- `2026-12-12`
+## Current status — 2026-12-12
+
+The [production release](https://github.com/junjslee/junjslee.github.io/actions/runs/48950834441) for `d5a1c4e` passed. The live browser check verified 17 routes and assets with no errors and confirmed four superseded image paths return 404. Lint, production build, TypeScript and all seven export tests passed. The handoff reran the export tests successfully.
+
+All five local topic branches were ancestors of both `main` and `origin/main`. They were removed with `git branch -d`. The only checkout is the primary worktree. See [next steps](NEXT_STEPS.md) for local state and open verification limits.
+
+The entries below describe earlier snapshots. [Requirements](REQUIREMENTS.md) and [the release plan](PLAN.md) describe the final behavior.
 
 ## Historical work
 - Windows XP desktop shell (windows, taskbar, start menu, drag/resize, sound)
@@ -72,10 +77,7 @@
 - Mobile wallpaper moved to a fixed layer so it scales to the viewport instead of stretching over
   the full scroll height.
 
-## In Progress
-- Nothing tracked.
-
-## Decisions
+### 2026-09-22 — decisions at the time
 - Static export only: GitHub Pages has no server runtime; all data is inlined at build time.
 - Separate mobile shell: full XP desktop is not usable on touch.
 - SEO pages are separate Next.js pages so crawlers can index content.
@@ -209,15 +211,15 @@ archived or discarded this sweep — `archive/writing/post-1.md` was added earli
   on the research page. Removed the LIVE badge from the npj paper while retaining both actions.
 - Replaced the public resume with a byte-for-byte copy of the current academic resume.
 
-## Validation
+### Historical XP validation
 - `npm run build` — clean, 6/6 routes exported, CSS hash `b5c038d9e368cc6e` (2026-09-22)
 - `npm run lint` — no warnings or errors (2026-09-22)
 - Static export served locally; all 12 checked routes and assets return 200
 - Desktop and mobile both verified in a browser (explorer 3-column, figures, mobile wallpaper)
 - `/` crawlable body text measured at 674 chars with `<h1>` present and 3 JSON-LD blocks
 
-## Blockers
-- None. Deployed and verified live on 2026-10-21 (`8d841ac`).
+### 2026-10-21 — release status
+- Deployed and verified live (`8d841ac`).
 
 ### 2026-12-12 — Interactive Lab and Academic View
 
