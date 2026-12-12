@@ -2,7 +2,7 @@ import { channel } from './mixes'
 
 export const profile = {
   name: 'Junseong Lee',
-  portrait: '/images/hero.jpg',
+  portrait: '/images/jun_devils_lake.jpg',
   headline: 'Research Intern @ MGH & Harvard Medical School · B.S. Data Science & Finance @ UIUC',
   statement: 'Clinical AI reliability, biomedical knowledge graphs & agent systems.',
   email: 'junseong.lee652@gmail.com',

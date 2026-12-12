@@ -6,65 +6,39 @@ import Icon from './Icon'
 
 type Light = 'day' | 'night'
 
-function localLight(): Light {
-  const hour = new Date().getHours()
-  return hour >= 6 && hour < 18 ? 'day' : 'night'
-}
-
 function useDaylight() {
-  const [automatic, setAutomatic] = useState<Light>('night')
-  const [manual, setManual] = useState<Light>()
+  const [light, setLight] = useState<Light>('night')
+
   useEffect(() => {
-    const update = () => setAutomatic(localLight())
-    update()
-    const interval = window.setInterval(update, 30000)
-    document.addEventListener('visibilitychange', update)
+    let nextChange = 0
+    let timer: number
+    function sync() {
+      const now = new Date()
+      const hour = now.getHours()
+      const boundary = new Date(now)
+      // Local calendar hours keep 6 am and 6 pm correct through daylight saving changes.
+      if (hour >= 18) boundary.setDate(boundary.getDate() + 1)
+      const daytime = hour >= 6 && hour < 18
+      boundary.setHours(daytime ? 18 : 6, 0, 0, 0)
+      // Keep a visitor's choice until the next half-day, including across tab switches.
+      if (boundary.getTime() !== nextChange) {
+        setLight(daytime ? 'day' : 'night')
+        nextChange = boundary.getTime()
+      }
+      window.clearTimeout(timer)
+      timer = window.setTimeout(sync, nextChange - now.getTime())
+    }
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    window.addEventListener('pageshow', sync)
     return () => {
-      window.clearInterval(interval)
-      document.removeEventListener('visibilitychange', update)
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', sync)
+      window.removeEventListener('pageshow', sync)
     }
   }, [])
-  const light = manual ?? automatic
-  function toggle() {
-    const next = light === 'day' ? 'night' : 'day'
-    setManual(next === automatic ? undefined : next)
-  }
-  return { light, toggle }
-}
 
-function Sound() {
-  const audio = useRef<AudioContext | null>(null)
-  const [enabled, setEnabled] = useState(false)
-  useEffect(() => () => { void audio.current?.close() }, [])
-
-  // A quiet filtered noise loop for the rain outside. Nothing starts before a gesture.
-  function toggle() {
-    if (audio.current) {
-      void audio.current.close()
-      audio.current = null
-      setEnabled(false)
-      return
-    }
-    const context = new AudioContext()
-    const buffer = context.createBuffer(1, context.sampleRate * 4, context.sampleRate)
-    const samples = buffer.getChannelData(0)
-    for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() - 0.5) * 0.12
-    const source = context.createBufferSource()
-    source.buffer = buffer
-    source.loop = true
-    const filter = context.createBiquadFilter()
-    filter.type = 'lowpass'
-    filter.frequency.value = 1400
-    source.connect(filter).connect(context.destination)
-    source.start()
-    audio.current = context
-    setEnabled(true)
-  }
-  return (
-    <button aria-pressed={enabled} title={enabled ? 'Mute rain' : 'Play rain'} aria-label="Rain sound" onClick={toggle}>
-      <Icon name={enabled ? 'sound' : 'mute'} />
-    </button>
-  )
+  return { light, toggle: () => setLight(current => current === 'day' ? 'night' : 'day') }
 }
 
 function FullProfile({ light, onSwitch }: { light: Light; onSwitch: () => void }) {
@@ -181,10 +155,15 @@ export default function Lab() {
             <source media="(max-width: 1024px)" srcSet={`/images/wallpaper/${light}-mobile.gif`} />
             <img className="wallpaper" src={`/images/wallpaper/${light}.gif`} alt="" fetchPriority="high" />
           </picture>
+          <span className="avatar-name">Jun</span>
           {sections.map(section => section.hotspot && (
             <button key={section.id} className={'spot ' + section.id} aria-label={section.title}
               onClick={() => inspect(section)}>
-              <span className="dot" />
+              <svg className="marker" viewBox="0 0 13 10" aria-hidden="true" shapeRendering="crispEdges">
+                <path fill="#381f17" d="M0 0h13v4h-2v2H9v2H8v2H5V8H4V6H2V4H0z" />
+                <path fill="currentColor" d="M1 1h11v2h-2v2H8v2H7v1H6V7H5V5H3V3H1z" />
+                <path fill="#fff4ca" d="M1 1h11v1H1z" />
+              </svg>
               <span className="label">{section.title}</span>
             </button>
           ))}
@@ -194,7 +173,6 @@ export default function Lab() {
           <button onClick={toggle} title={light === 'day' ? 'Switch to night' : 'Switch to day'}>
             <Icon name={light === 'day' ? 'sun' : 'moon'} />{light === 'day' ? 'Day' : 'Night'}
           </button>
-          <Sound />
         </div>
       </div>
       <div className="launcher glass">

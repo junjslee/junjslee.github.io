@@ -235,3 +235,10 @@ archived or discarded this sweep — `archive/writing/post-1.md` was added earli
 - Removed the hover summaries and their duplicated content. The room keeps its four object labels, which highlight on hover and keyboard focus. Rewrote the introduction and project descriptions in first person.
 - Self-hosted Newsreader, Schibsted Grotesk and Departure Mono under their SIL Open Font Licenses. Updated the palette to match the wood and lamplight. The beacons keep their cyan accent.
 - Release checks passed with npm lint and build, TypeScript, four export tests and browser checks across 20 viewport sizes. Tested the six sections, profile alias, both PDF responses, day and night switching, sound controls, keyboard use and touch emulation. Physical phone testing remains outside this verification.
+
+### 2026-12-12 — Lab controls and portrait
+
+- Replaced the cyan circles with warm pixel arrows and added a noninteractive Jun label above the avatar. The avatar still opens Experience. Removed the rain sound and the audio control. Off the Clock keeps its external mix links.
+- Local time switches at 06:00 and 18:00. Manual choices last until the next boundary. Checked both transitions, including 11-hour and 13-hour nights in America/Chicago.
+- Created metadata-free web and icon sizes of the Devil’s Lake portrait, including an Apple touch icon. The former assets are preserved byte-for-byte in archive/images.
+- Kept the existing desktop drawer width and added a print stylesheet for Full Profile. Chromium print proofs fit four pages on Letter and A4. Chromium, Firefox and WebKit passed the pointer, label and navigation checks. Mobile touch checks used emulation.

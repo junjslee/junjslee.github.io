@@ -18,3 +18,7 @@ All five stages verified locally on 2026-12-12. See PROGRESS.md for coverage and
 ## Final design and release
 
 Remove the manual hover summaries and keep the four objects discoverable. Replace default type and cool blue surfaces with self-hosted editorial fonts, warm paper and smoked glass. Review voice across the work, personal and contact sections. Verify browser layouts, assets and structured data before deploying through the existing Pages workflow and checking the public site.
+
+## Lab details
+
+Use pixel pointers in place of the cyan circles and label the avatar with plain text. Remove the sound control. Test both local time boundaries with the manual override active. Preserve old assets in the archive and make metadata-free portrait and favicon copies. Give Full Profile a printable layout. Check small-screen taps, time changes, static export and print output.

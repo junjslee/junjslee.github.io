@@ -50,3 +50,16 @@ test('presentations have their own section with four posters', () => {
     assert.ok(!research.split('<main')[1].includes(title))
   }
 })
+
+test('the exported profile and browser icons use the new portrait', () => {
+  const person = structuredData(html('')).find(item => item['@type'] === 'Person')
+  assert.equal(new URL(person.image).pathname, '/images/jun_devils_lake.jpg')
+  assert.ok(!readFileSync('out/images/jun_devils_lake.jpg').includes('Exif\0\0'))
+  for (const page of ['', 'research/', 'projects/']) {
+    assert.match(html(page), /rel="icon" href="\/favicon\.ico/)
+    assert.match(html(page), /rel="apple-touch-icon" href="\/apple-touch-icon.png"/)
+  }
+  const icon = readFileSync('out/favicon.ico')
+  assert.equal(icon.readUInt16LE(2), 1)
+  assert.ok(icon.readUInt16LE(4) >= 2)
+})

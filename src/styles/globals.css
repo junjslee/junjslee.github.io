@@ -70,7 +70,7 @@ button, summary, .actions a { -webkit-tap-highlight-color: transparent; }
 }
 .actions > a svg { margin: 0; width: 16px; height: 16px; }
 
-/* The whole stage moves as one image, including the beacon coordinates. */
+/* The whole stage moves as one image, including the object markers. */
 .lab {
   --ink: #fff8ec;
   --body: #f1e6d7;
@@ -134,26 +134,23 @@ button, summary, .actions a { -webkit-tap-highlight-color: transparent; }
   border-radius: 45%;
 }
 .off-the-clock { left: 81.4%; top: 64.8%; }
-.dot {
-  background: #73f7ff;
-  border: 1.5px solid #c2fcff;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  box-shadow: 0 0 6px #50faff, 0 0 17px 5px #10ebff94;
-  position: relative;
-  transition: transform .2s;
-}
-.dot::after {
-  content: "";
+.avatar-name {
   position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  border: 1px solid #85faff99;
-  background: #36d5f232;
-  animation: beacon 2.8s infinite ease-in-out;
+  left: 62.5%;
+  bottom: 48.6%;
+  transform: translateX(-50%);
+  color: #fff7da;
+  font: clamp(12px, 1.3vw, 21px)/1 var(--pixel);
+  text-shadow: -1px -1px #271713, 1px -1px #271713, -1px 1px #271713, 1px 1px #271713, 0 2px #271713;
+  user-select: none;
+  pointer-events: none;
 }
-@keyframes beacon { 50% { transform: scale(1.22); opacity: .5; } }
+.marker {
+  width: 26px;
+  height: 20px;
+  color: #ffbe58;
+  transition: transform .18s, color .18s;
+}
 .label {
   position: absolute;
   top: 50%;
@@ -168,12 +165,11 @@ button, summary, .actions a { -webkit-tap-highlight-color: transparent; }
   transition: color .18s, border-color .18s, background .18s;
 }
 /* Covered objects remain available through the drawer tabs. */
-.lab:not(.collapsed) :is(.experience, .off-the-clock) { display: none; }
+.lab:not(.collapsed) :is(.experience, .off-the-clock, .avatar-name) { display: none; }
 .off-the-clock .label { left: 50%; top: 100%; transform: translateX(-50%); }
-.spot:is(:hover, :focus-visible) .dot {
-  transform: scale(1.36);
-  border: 2px solid white;
-  background: #25d7e6;
+.spot:is(:hover, :focus-visible) .marker {
+  color: #fff2ae;
+  transform: translateY(3px);
 }
 .spot:is(:hover, :focus-visible) .label {
   background: var(--ink);
@@ -445,10 +441,9 @@ summary svg:last-child { width: 12px; }
     transform: translateY(-50%);
   }
   .lab .scene .spot.research .label, .lab .scene .spot.experience .label { left: auto; right: calc(50% + 11px); }
-  .lab .scene :is(.experience, .off-the-clock) { display: grid; }
+  .lab .scene :is(.experience, .off-the-clock, .avatar-name) { display: grid; }
   .lab .scene .spot.off-the-clock .label { right: auto; top: calc(50% + 12px); left: 50%; transform: translateX(-50%); }
-  .spot .dot { width: 9px; height: 9px; }
-  .dot::after { inset: -5px; }
+  .marker { width: 16px; height: 13px; }
   .academic .actions > a, .academic .actions button { flex: 1 0 auto; min-height: 40px; }
   .academic .actions .resume-link { flex-basis: 46%; padding: 0 5px; }
   .academic .profile { margin: 18px 0; }
@@ -468,6 +463,26 @@ summary svg:last-child { width: 12px; }
   .drawer .identity p, .tabs button { font-size: clamp(11px,3.1vw,12px); }
   .drawer .actions :is(button,a,summary) { font-size: clamp(11px,3.1vw,12px); }
 }
+@media print {
+  @page { margin: 12mm 15mm; }
+  :root { --paper: white; --ink: #201a16; --accent: #623321; }
+  .academic { width: auto; padding: 0; font-size: 10pt; line-height: 1.30; }
+  .academic :is(.banner, .contents, .actions, .figure, .mix img, svg) { display: none; }
+  .academic .profile { display: block; margin: 0; }
+  .academic .identity img { width: 46pt; height: 46pt; }
+  .academic .identity h1 { font-size: 25pt; }
+  .academic .statement { font-size: 13pt; margin: 9pt 0 3pt; }
+  .academic .bio, .academic .identity p { max-width: none; font-size: 10pt; line-height: inherit; margin: 0; }
+  .academic .links, .academic .profile > .links { font-size: 9pt; margin-top: 3pt; line-height: inherit; }
+  .academic section { display: block; padding: 0; border: none; }
+  .academic section h2 { font-size: 18pt; margin-top: 9pt; break-after: avoid; }
+  .academic section .entry { break-inside: avoid; padding: 5pt 0; line-height: inherit; }
+  .academic section .entry h3 { font-size: 12pt; margin: 3pt 0 2pt; text-wrap: pretty; }
+  .academic .entry :is(p, .stack, .mix) { max-width: none; margin-top: 3pt; }
+  .academic .meta { font: 600 9pt/1.3 "Schibsted Grotesk", sans-serif; }
+  .academic .entry dl { gap: 4pt 16pt; margin: 6pt 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

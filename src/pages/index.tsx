@@ -92,7 +92,6 @@ const Home: NextPage = () => {
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
         <meta name="twitter:image" content={SITE_IMAGE} />
         <link rel="canonical" href={SITE_URL} />
-        <link rel="icon" href="/favicon.ico" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
