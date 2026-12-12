@@ -1,6 +1,7 @@
 import type { NextPage } from 'next'
 import Head from 'next/head'
-import XPDesktop from '../components/xp/XPDesktop'
+import Lab from '../components/Lab'
+import { profile } from '../data/profile'
 import { SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, SITE_PORTRAIT, SITE_SAME_AS, SITE_URL } from '../lib/site'
 
 const Home: NextPage = () => {
@@ -16,7 +17,7 @@ const Home: NextPage = () => {
     image: SITE_PORTRAIT,
     jobTitle: 'AI Researcher',
     description: SITE_DESCRIPTION,
-    email: 'mailto:junseong.lee652@gmail.com',
+    email: 'mailto:' + profile.email,
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'University of Illinois Urbana-Champaign',
@@ -75,13 +76,13 @@ const Home: NextPage = () => {
         <meta name="description" content={SITE_DESCRIPTION} />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#2454bd" />
+        <meta name="theme-color" content="#26201e" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:title" content="Junseong Lee (Jun Lee) — AI Researcher" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="The Junseong Lee portfolio, presented as a Windows XP desktop." />
+        <meta property="og:image:alt" content="Junseong Lee’s pixel art lab at night." />
         <meta property="og:locale" content="en_US" />
         <meta property="og:description" content={SITE_DESCRIPTION} />
         <meta property="og:url" content={SITE_URL} />
@@ -96,7 +97,7 @@ const Home: NextPage = () => {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
       </Head>
-      <XPDesktop />
+      <Lab />
     </>
   )
 }

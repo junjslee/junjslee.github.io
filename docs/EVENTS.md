@@ -1,4 +1,4 @@
-<!-- status: live · reviewed_as_of: 2026-09-22 · append-only history index, one row per handoff -->
+<!-- status: live · reviewed_as_of: 2026-12-12 · append-only history index, one row per handoff -->
 # Events
 
 Append-only session ledger. Exactly one row per handoff.
@@ -15,3 +15,6 @@ Append-only session ledger. Exactly one row per handoff.
 | E8 | 2026-10-21 | Neonatal study published in npj Digital Medicine (Open Sandbox → Open Publication via DOI, `ResearchEntry.doi` → ScholarlyArticle), BiomeTrail private-beta note dropped, `Resume.pdf` replaced, explorer rows sized by container units with full titles; deployed `8d841ac`, run `39679464767` success | docs/NEXT_STEPS.md, docs/PROGRESS.md |
 | E9 | 2026-11-17 | Added the SEØNG YouTube shortcut and DJ hobby entry, kept desktop shortcuts clear of the About window, and verified desktop and mobile Chrome launch paths | docs/PROGRESS.md, docs/NEXT_STEPS.md |
 | E10 | 2026-11-18 | Added both SEØNG mix thumbnails, switched to the permanent channel URL, limited wallpapers to evening and Totoro, linked both NeurIPS listings, corrected the npj badge, and refreshed the academic resume | docs/PROGRESS.md, docs/NEXT_STEPS.md |
+| E11 | 2026-12-12 | Replaced the XP shell with the animated lab, drawer and Academic View. Added the two résumé choices, direct Scholar profile, shared content and static export tests. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
+| E12 | 2026-12-12 | Renamed Academic View to Full Profile, aligned six sections, separated poster presentations and grouped education with selected recognitions. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
+| E13 | 2026-12-12 | Removed hover teasers, rewrote the portfolio in first person, added self-hosted typography and prepared the Interactive Lab release. | docs/PROGRESS.md, docs/NEXT_STEPS.md |

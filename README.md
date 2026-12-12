@@ -1,51 +1,35 @@
 # junjslee.github.io
 
-Personal website built in Next.js and styled as a Windows XP desktop.
+Junseong Lee’s interactive lab and full profile. Next.js 15 builds a static site for GitHub Pages.
 
-## Requirements
+## Run locally
 
-- Node.js 20+
-- npm
+Use Node.js 20+ and npm.
 
-## Local Development
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run the local dev server:
-
-```bash
+```sh
+npm ci
 npm run dev -- --hostname 127.0.0.1 --port 3002
 ```
 
-Open `http://127.0.0.1:3002`.
+Open [the lab](http://127.0.0.1:3002/) or [Full Profile](http://127.0.0.1:3002/?view=profile). Both support `#research`, `#experience`, `#projects`, `#presentations`, `#education` and `#off-the-clock`. The previous `?view=academic` link still works.
 
-## Production Build
+## Check the static export
 
-Build the static site:
-
-```bash
-npm run build
+```sh
+npm run lint && npm run build
+npx tsc --noEmit
+node --test tests/export.test.mjs
+python3 -m http.server 3001 --bind 127.0.0.1 -d out
 ```
 
-Preview the exported output locally:
+Visit [the export](http://127.0.0.1:3001/) before publishing. The [Pages workflow](.github/workflows/nextjs.yml) deploys pushes to `main`.
 
-```bash
-python3 -m http.server 3001 -d out
-```
+## Update content
 
-Open `http://127.0.0.1:3001`.
+Edit the typed files in `src/data/` for the profile, research, projects and mixes. The academic and industry PDFs live in `public/documents/`. Keep the legacy `Resume.pdf` URL available for existing bookmarks.
 
-## Deployment
+The animated loops live under `public/images/wallpaper/`. The matching stills in `public/images/lab/` serve Full Profile and visitors who prefer reduced motion. Keep both sets aligned at 16:9. Each build replaces `out/`.
 
-This repository deploys to GitHub Pages through [`.github/workflows/nextjs.yml`](./.github/workflows/nextjs.yml) whenever `main` is updated.
+## Typography
 
-## Contact Form
-
-The contact window composes a prefilled `mailto:` draft and hands it to the visitor's own mail
-client. Nothing is sent from the page and there is no send service or API key — a static export
-has nowhere to hold a secret. Changing that would mean adding a hosted endpoint, not an
-environment variable.
+The site serves [Newsreader](https://fonts.google.com/specimen/Newsreader), [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) and [Departure Mono](https://github.com/rektdeckard/departure-mono) locally. The fonts and their SIL Open Font Licenses are in `public/fonts/`.

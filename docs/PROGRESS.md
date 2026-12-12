@@ -1,10 +1,10 @@
-<!-- status: live · reviewed_as_of: 2026-11-18 · mandated by AGENTS.md -->
+<!-- status: live · reviewed_as_of: 2026-12-12 · mandated by AGENTS.md -->
 # Progress
 
 ## Last Updated
-- `2026-11-18`
+- `2026-12-12`
 
-## Completed
+## Historical work
 - Windows XP desktop shell (windows, taskbar, start menu, drag/resize, sound)
 - About, Projects, Research, Blog/Writing, Contact, JunLee sections
 - Mobile XP-lite shell (refactored, separate from desktop)
@@ -218,3 +218,20 @@ archived or discarded this sweep — `archive/writing/post-1.md` was added earli
 
 ## Blockers
 - None. Deployed and verified live on 2026-10-21 (`8d841ac`).
+
+### 2026-12-12 — Interactive Lab and Academic View
+
+- Replaced the XP windows, styles and dependency with a shared lab, portfolio drawer and light academic layout. Desktop starts with the drawer collapsed. Direct hashes open the selected section.
+- Anchored Research to the monitor, Projects to the whiteboard, Experience to the seated avatar and Off the Clock to the DJ deck. The avatar’s face and hoodie are clickable. All four tabs remain available when the drawer covers the right side.
+- Converted both supplied scenes into 40-frame, four-second GIFs with rain, steam, cat movement and hologram effects. The phone loops are under 500 KiB each. Reduced motion and Academic View use stills.
+- Moved shared data into src/data. Linked the supplied Scholar profile, the résumé chooser, publication records, both workshop posters, music and personal projects. Retained the existing academic PDF URL for bookmarks.
+- Passed lint, production build, TypeScript and three static export tests. Checked 20 viewport sizes in Chromium, WebKit and Firefox with both drawer states. Checked both PDF responses and opened both from Chromium. Tested touch interactions at 320×568, 390×844 and 844×390 in Chromium and WebKit. Emulation does not measure physical phone performance.
+- Local verification only. No publication or deployment.
+
+### 2026-12-12 — Full Profile and release design
+
+- Both views now share six sections. Experience precedes Projects. All four posters have their own Presentations section. Education contains the degree and four selected recognitions. The supplied PDFs remain unchanged.
+- Full Profile at `/?view=profile` gives equal prominence to the academic CV and industry résumé. The previous `/?view=academic` link remains valid. Switching between views carries the selected section.
+- Removed the hover summaries and their duplicated content. The room keeps its four object labels, which highlight on hover and keyboard focus. Rewrote the introduction and project descriptions in first person.
+- Self-hosted Newsreader, Schibsted Grotesk and Departure Mono under their SIL Open Font Licenses. Updated the palette to match the wood and lamplight. The beacons keep their cyan accent.
+- Release checks passed with npm lint and build, TypeScript, four export tests and browser checks across 20 viewport sizes. Tested the six sections, profile alias, both PDF responses, day and night switching, sound controls, keyboard use and touch emulation. Physical phone testing remains outside this verification.

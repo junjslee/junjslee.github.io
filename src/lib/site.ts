@@ -1,17 +1,13 @@
+import { profile } from '../data/profile'
+
 export const SITE_URL = 'https://junjslee.github.io'
-export const SITE_NAME = 'Junseong Lee'
+export const SITE_NAME = profile.name
 export const SITE_DESCRIPTION =
   'Junseong (Jun) Lee — AI researcher in medical AI, human-AI interaction, and biomedical knowledge graphs. UIUC; MGH/Harvard LMIC; NeurIPS 2026 workshop posters.'
 /** Landscape card for link previews. A portrait crops badly at 1.91:1. */
 export const SITE_IMAGE = `${SITE_URL}/images/og-card.jpg`
-export const SITE_PORTRAIT = `${SITE_URL}/images/hero.jpg`
-export const YOUTUBE_CHANNEL_HANDLE = '@seong652'
-export const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/channel/UCipZPq9_lNdBmdD_qvuT93g'
-
-export const SITE_SAME_AS = [
-  'https://github.com/junjslee',
-  'https://www.linkedin.com/in/junseong-lee',
-]
+export const SITE_PORTRAIT = SITE_URL + profile.portrait
+export const SITE_SAME_AS = [profile.links.github, profile.links.linkedin, profile.links.youtube, profile.links.scholar]
 
 /** Reused by every page so breadcrumbs stay consistent. */
 export function breadcrumbJsonLd(trail: Array<{ name: string; path: string }>) {

@@ -1,4 +1,4 @@
-<!-- status: live · reviewed_as_of: 2026-09-22 · tool versions re-measured on this machine -->
+<!-- status: live · reviewed_as_of: 2026-12-12 · tool versions re-measured on this machine -->
 # Run Context
 
 Last generated: `2026-09-22`
@@ -38,7 +38,9 @@ Last generated: `2026-09-22`
 - Push heavy experiments, training, and GPU-heavy loops to remote infrastructure.
 
 ## Project-Specific Notes
-- Add repo-specific environment constraints here.
+- The production build replaces out/. Keep live GIFs in public/images/wallpaper and stills in public/images/lab.
+- Run node --test tests/export.test.mjs after the static build. No test packages are required.
+- The local Playwright browsers can verify the exported site via a loopback-only server.
 
 ## Frontend Dev Server
 - Start dev server: `npm run dev` (or `pnpm dev`, `bun dev`).

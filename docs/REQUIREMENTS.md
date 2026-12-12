@@ -1,39 +1,14 @@
-<!-- status: live · reviewed_as_of: 2026-11-18 · tech-stack pins verified against package.json -->
+<!-- status: live · reviewed_as_of: 2026-12-12 -->
 # Requirements
 
-## Objective
-Personal portfolio site for Junseong Lee — a Windows XP-themed interactive desktop experience deployed as a static site on GitHub Pages.
+Junseong Lee’s portfolio gives researchers, collaborators and recruiters two ways to browse the same work.
 
-## Users Or Stakeholders
-- Visitors browsing Jun's work (recruiters, collaborators, researchers)
-- Jun Lee himself, maintaining content and adding new work
-
-## Constraints
-- Static export only (GitHub Pages, no server-side runtime)
-- Next.js 15 static output via `next export`
-- Must remain crawlable for SEO (separate `/projects`, `/research` pages)
-- Mobile must work via a separate XP-lite shell (not the full desktop UI)
-
-## Non-Goals
-- Server-side email delivery (a static export has nowhere to hold a secret)
-- Backend API or database
-- User accounts or auth
-- CMS integration
-
-## Acceptance Criteria
-- Desktop XP shell loads with working windows, taskbar, start menu, sound toggle
-- Mobile shell provides equivalent content access without drag-based windows
-- The homepage links to SEØNG and the hobby section shows both thumbnail links to the individual mixes
-- The desktop and mobile alternate the evening and Totoro wallpapers by local calendar day
-- `/projects` and `/research` are crawlable, indexed, and linked from site navigation
-- The home page carries readable content and structured data without JavaScript
-- The contact form composes a draft in the visitor's own mail client; the site sends nothing itself
-- Sitemap is present and accurate
-- Build and static export succeed with zero errors
-
-## Tech Stack
-- Next.js 15 (static export)
-- React 19
-- TypeScript
-- xp.css (Windows XP stylesheet)
-- GitHub Actions → GitHub Pages deployment
+- Default to the interactive 16:9 lab. Keep the upper wall clear and align the four accessible beacons with the artwork. Start desktop collapsed with labels and hover highlights only. The monitor opens Research, the whiteboard opens Projects, Junseong’s avatar opens Experience and the DJ deck opens Off the Clock.
+- Use a frosted desktop drawer with fixed profile and tabs and a single scrolling list. Below 768px show the full scene above the portfolio.
+- Use local day from 06:00 until 18:00, allow manual switching and start sound off.
+- Support shareable section hashes and a one-click light Full Profile layout for industry and research readers. Preserve the original /?view=academic link.
+- Use typed data for the profile, research, projects and SEØNG mixes. Separate personal builds from technical projects and distinguish manuscripts, posters and publications.
+- Offer the academic and industry PDFs through a shared chooser before opening either.
+- Preserve no-JavaScript content, structured data, sitemap, CV, /research/ and /projects/. Avoid a server runtime, accounts and email delivery.
+- Keep Next.js 15 static export, trailing slashes and GitHub Actions deployment to Pages. Verify with lint, build and a real browser.
+- Both views use Research, Experience, Projects, Presentations, Education and Off the Clock in that order. Keep recognitions with Education and omit BUS401, FIN435 and Scroll from the site.

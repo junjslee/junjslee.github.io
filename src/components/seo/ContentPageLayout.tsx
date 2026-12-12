@@ -1,7 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import React from 'react'
-import { SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, SITE_URL } from '../../lib/site'
+import { SITE_IMAGE, SITE_NAME, SITE_URL } from '../../lib/site'
 
 interface ContentPageLayoutProps {
   title: string
@@ -66,29 +66,16 @@ const ContentPageLayout: React.FC<ContentPageLayoutProps> = ({
         ))}
       </Head>
 
-      <main className="seo-page">
-        <div className="seo-page-shell">
-          <header className="seo-page-header seo-card">
-            <div className="seo-page-eyebrow">{SITE_NAME}</div>
-            <h1>{heading}</h1>
-            <p>{intro}</p>
-          </header>
-
-          <nav className="seo-site-nav seo-card" aria-label="Site sections">
-            <Link href="/">Home</Link>
-            <Link href="/research/">Research</Link>
-            <Link href="/projects/">Projects</Link>
-          </nav>
-
-          <section className="seo-card seo-page-body">{children}</section>
-
-          <footer className="seo-card seo-page-footer">
-            <p>{SITE_DESCRIPTION}</p>
-            <p className="seo-note">
-              Interactive version: <a href={SITE_URL}>{SITE_URL}</a>
-            </p>
-          </footer>
-        </div>
+      <main className="document index-page">
+        <nav className="links" aria-label="Site sections">
+          <Link href="/">{SITE_NAME}</Link>
+          <Link href="/?view=profile">Full Profile</Link>
+          <Link href="/research/">Research</Link>
+          <Link href="/projects/">Projects</Link>
+        </nav>
+        <h1>{heading}</h1>
+        <p>{intro}</p>
+        {children}
       </main>
     </>
   )

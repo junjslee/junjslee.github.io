@@ -1,32 +1,20 @@
-<!-- status: live · reviewed_as_of: 2026-11-18 -->
-# Plan
+<!-- status: live · reviewed_as_of: 2026-12-12 -->
+# Interactive Lab plan
 
-## Current Goal
-Show both SEØNG mixes with clickable thumbnails, switch the display handle to `@seong652`,
-alternate the evening and Totoro wallpapers, link the official NeurIPS poster listings,
-remove the publication's LIVE badge, and replace the academic resume.
+1. Preserve the two original JPEGs outside the disposable export. Encode day and night loops and reduced-motion stills under public/.
+2. Record the existing static route, metadata, DOI and media contracts. Extract typed data from the existing sections and check statuses against the public CV.
+3. Replace the XP desktop and mobile shells with a single responsive stage, accessible tabs and a drawer. Use the same entries in the academic layout and standalone indexes.
+4. Retire the XP assets, components, styles and dependency together. Keep the existing Pages export and crawlable routes.
+5. Check lint, types, build, static contracts, browser interactions and screenshots at desktop and mobile sizes. Document any remaining link or browser gaps.
 
-## Stages
-1. **Explore** — understand current state
-2. **Plan** — define next feature or fix
-3. **Implement** — make changes
-4. **Review** — verify build, check on mobile + desktop
-5. **Handoff** — update docs
+All five stages verified locally on 2026-12-12. See PROGRESS.md for coverage and NEXT_STEPS.md for the publishing handoff.
 
-## Active Stage
-- Local verification complete. The Pages workflow publishes from `main`.
+## Full Profile update
 
-## Risks And Unknowns
-- The explorer's side-by-side layout uses CSS container queries and `:has()`. Both are supported in
-  Chrome 105+/Safari 16+/Firefox 110+; older browsers fall back to the stacked layout, which is still
-  an improvement on the previous nested-scroll version. Not yet checked in Safari or Firefox.
-- The contact form deliberately has no sender. If a future change wants real delivery it needs a
-  hosted endpoint, not an environment variable.
-- No analytics is installed, so there is no measurement of what visitors actually open.
+1. Use one ordered list for both views. Keep the four object targets and give Presentations and Education their own tabs. Show recognitions with education and skills with experience.
+2. Move all four poster records to Presentations, preserve article metadata and show both résumé paths clearly to industry and academic readers.
+3. Verify desktop and touch navigation, shared section links, export metadata and layout. Keep local review separate from deployment.
 
-## Verification Plan
-1. `npm run build` — confirm static export succeeds
-2. `npm run lint` — confirm no ESLint errors
-3. `cd out && python3 -m http.server` — confirm desktop shell, explorer, and SEO pages render
-4. Resize below 720px — confirm the mobile shell activates, the wallpaper letterboxes, and the
-   panel close control reveals it
+## Final design and release
+
+Remove the manual hover summaries and keep the four objects discoverable. Replace default type and cool blue surfaces with self-hosted editorial fonts, warm paper and smoked glass. Review voice across the work, personal and contact sections. Verify browser layouts, assets and structured data before deploying through the existing Pages workflow and checking the public site.

@@ -4,17 +4,17 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://junjslee.github.io/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://junjslee.github.io/images/og-card.jpg</image:loc>
-      <image:title>Junseong Lee — portfolio desktop</image:title>
+      <image:title>Junseong Lee — interactive lab</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://junjslee.github.io/research/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://junjslee.github.io/projects/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
