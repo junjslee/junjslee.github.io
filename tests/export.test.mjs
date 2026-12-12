@@ -63,3 +63,12 @@ test('the exported profile and browser icons use the new portrait', () => {
   assert.equal(icon.readUInt16LE(2), 1)
   assert.ok(icon.readUInt16LE(4) >= 2)
 })
+
+test('the static introduction describes current studies and past research', () => {
+  const home = html('')
+  assert.match(home, /Biomedical AI research/)
+  assert.match(home, /UIUC ’27/)
+  assert.match(home, /Asan Medical Center/)
+  assert.match(home, /BiomeTrail/)
+  assert.doesNotMatch(home, /I go by Jun|Research Intern @/)
+})

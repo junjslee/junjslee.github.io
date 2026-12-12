@@ -65,20 +65,20 @@ function CopyEmail() {
 }
 
 export function Profile({ academic = false }: { academic?: boolean }) {
-  const [role, degree] = profile.headline.split(' · ')
   return (
     <header className="profile">
       <div className="identity">
-        <img src={profile.portrait} alt="" width="76" height="76" />
-        <div>
-          <h1>{profile.name}</h1>
-          <p>{role}<br />{degree}</p>
+        <div className="portrait">
+          <img src={profile.portrait} alt="" width="200" height="200" />
         </div>
+        <div className="intro">
+          <h1>{profile.name}</h1>
+          <p className="headline">{profile.headline}</p>
+          <p className="studies">{profile.studies}</p>
+        </div>
+        {academic && <div className="bio">{profile.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>}
       </div>
-      <div className="intro">
-        <p className="statement">{profile.statement}</p>
-        {academic && <p className="bio">{bio}</p>}
-      </div>
+      {!academic && <p className="background">{profile.background}</p>}
       <div className="actions">
         {academic ? profile.resumes.map(cv => (
           <a className="resume-link" key={cv.name} href={cv.href} target="_blank" rel="noreferrer">
@@ -94,13 +94,12 @@ export function Profile({ academic = false }: { academic?: boolean }) {
   )
 }
 
-const bio = 'I go by Jun. At Asan Medical Center, I studied what doctors do when an AI misreads an X-ray. At MGH, I built BiomeTrail so I could go from a claim about the microbiome to the sentence in the paper that backs it up.'
-
 export function StaticProfile() {
   return (
     <main className="document shim">
       <h1>{profile.name}</h1>
-      <p>{bio}</p>
+      <p>{profile.headline} · {profile.studies}</p>
+      {profile.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       <p>My research includes two NeurIPS 2026 workshop posters and a study of automation bias in neonatal diagnosis published in npj Digital Medicine.</p>
       <nav className="links">
         <Link href="/research/">Research</Link><Link href="/projects/">Projects</Link>

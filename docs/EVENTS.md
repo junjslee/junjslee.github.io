@@ -19,3 +19,4 @@ Append-only session ledger. Exactly one row per handoff.
 | E12 | 2026-12-12 | Renamed Academic View to Full Profile, aligned six sections, separated poster presentations and grouped education with selected recognitions. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
 | E13 | 2026-12-12 | Removed hover teasers, rewrote the portfolio in first person, added self-hosted typography and prepared the Interactive Lab release. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
 | E14 | 2026-12-12 | Switched to pixel arrows, a silent local-time lab, the Devil’s Lake portrait and print styling for Full Profile. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
+| E15 | 2026-12-12 | Removed the manual light switch, aligned profile and research copy with LinkedIn, and enlarged the portrait in both views. | docs/PROGRESS.md, docs/NEXT_STEPS.md |

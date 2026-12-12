@@ -22,3 +22,7 @@ Remove the manual hover summaries and keep the four objects discoverable. Replac
 ## Lab details
 
 Use pixel pointers in place of the cyan circles and label the avatar with plain text. Remove the sound control. Test both local time boundaries with the manual override active. Preserve old assets in the archive and make metadata-free portrait and favicon copies. Give Full Profile a printable layout. Check small-screen taps, time changes, static export and print output.
+
+## Automatic lighting and profile refresh
+
+Remove the manual lighting UI and override logic. Align profile copy with Jun’s LinkedIn and confirmed internship dates. Enlarge the portrait in the drawer and Full Profile while preserving the card list on shorter displays. Verify both time boundaries, mobile, print and public deployment.

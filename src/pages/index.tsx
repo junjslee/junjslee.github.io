@@ -15,22 +15,14 @@ const Home: NextPage = () => {
     familyName: 'Lee',
     url: SITE_URL,
     image: SITE_PORTRAIT,
-    jobTitle: 'AI Researcher',
+    jobTitle: 'Biomedical AI Researcher',
     description: SITE_DESCRIPTION,
     email: 'mailto:' + profile.email,
-    alumniOf: {
+    affiliation: {
       '@type': 'CollegeOrUniversity',
       name: 'University of Illinois Urbana-Champaign',
       url: 'https://illinois.edu/',
     },
-    affiliation: [
-      {
-        '@type': 'Organization',
-        name: 'Laboratory of Medical Imaging and Computation, Massachusetts General Hospital',
-        url: 'https://lmic.mgh.harvard.edu/',
-      },
-      { '@type': 'Organization', name: 'Harvard Medical School', url: 'https://hms.harvard.edu/' },
-    ],
     knowsAbout: [
       'Medical AI',
       'Human-AI interaction',

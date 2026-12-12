@@ -3,8 +3,13 @@ import { channel } from './mixes'
 export const profile = {
   name: 'Junseong Lee',
   portrait: '/images/jun_devils_lake.jpg',
-  headline: 'Research Intern @ MGH & Harvard Medical School · B.S. Data Science & Finance @ UIUC',
-  statement: 'Clinical AI reliability, biomedical knowledge graphs & agent systems.',
+  headline: 'Biomedical AI research',
+  studies: 'Finance + Data Science · UIUC ’27',
+  background: 'Previously at Harvard Medical School, Massachusetts General Hospital, Asan Medical Center and the U.S. Army.',
+  bio: [
+    'At Asan Medical Center, I trained a model to detect signs of bowel perforation on newborns’ X‑rays. A radiology resident helped me identify cases it missed. I then co-designed a study with 14 clinicians to understand when they caught the model’s errors.',
+    'During my research internship at Harvard Medical School and Massachusetts General Hospital, I built BiomeTrail to help researchers compare conflicting findings about gut microbes and trace each claim to its source.',
+  ],
   email: 'junseong.lee652@gmail.com',
   links: {
     github: 'https://github.com/junjslee',
@@ -33,22 +38,22 @@ interface Role {
 
 export const education = {
   school: 'University of Illinois Urbana-Champaign',
-  degree: 'B.S. in Data Science and Finance · Computer Science minor',
+  degree: 'B.S. in Finance + Data Science · Computer Science minor',
   dates: 'Expected May 2027',
   detail: 'GPA 3.77 / 4.00',
 }
 
 export const roles: Role[] = [
   {
-    title: 'Research Intern',
-    org: 'LMIC, Massachusetts General Hospital & Harvard Medical School',
+    title: 'AI / ML Research Intern',
+    org: 'Harvard Medical School and Massachusetts General Hospital · LMIC',
     orgHref: 'https://lmic.mgh.harvard.edu/',
     note: 'PI: Synho Do',
     dates: 'May 2026 – Aug 2026',
     location: 'Boston, MA',
     bullets: [
-      'I built the pipeline that screened 241,000 papers for BiomeTrail, then put the evidence into Neo4j and built a 3D explorer in React.',
-      'I was first author on two papers accepted as posters at NeurIPS 2026 workshops.',
+      'I built BiomeTrail’s extraction pipeline and its 3D interface. The pipeline screened over 240,000 papers and linked 162,000 relationships in Neo4j to their sources.',
+      'I was first author on two papers accepted for poster presentation at NeurIPS 2026 workshops.',
     ],
   },
   {
@@ -59,8 +64,9 @@ export const roles: Role[] = [
     dates: 'Feb 2025 – Feb 2026',
     location: 'Seoul, South Korea',
     bullets: [
-      'I adapted RAD-DINO for neonatal X-rays, helped design a reader study and built a sandbox where clinicians can practice catching incorrect AI suggestions.',
-      'I also combined 3D CT scans with clinical data to model survival after a liver transplant.',
+      'My model often missed free air in unusual locations on newborns’ X-rays. I adjusted how often those cases appeared in training and saw performance improve on X-rays from 11 other hospitals.',
+      'I led the modeling and analysis for our study of 1,750 diagnostic decisions, published in npj Digital Medicine. I also built a training sandbox for clinicians.',
+      'In a separate project, I combined 3D CT scans and clinical data to model survival after liver transplantation.',
     ],
   },
   {

@@ -242,3 +242,10 @@ archived or discarded this sweep — `archive/writing/post-1.md` was added earli
 - Local time switches at 06:00 and 18:00. Manual choices last until the next boundary. Checked both transitions, including 11-hour and 13-hour nights in America/Chicago.
 - Created metadata-free web and icon sizes of the Devil’s Lake portrait, including an Apple touch icon. The former assets are preserved byte-for-byte in archive/images.
 - Kept the existing desktop drawer width and added a print stylesheet for Full Profile. Chromium print proofs fit four pages on Letter and A4. Chromium, Firefox and WebKit passed the pointer, label and navigation checks. Mobile touch checks used emulation.
+
+### 2026-12-12 — Automatic lighting and profile refresh
+
+- Removed the day/night override, button, icons and associated hover states. A noninteractive desktop hint remains. Lighting still changes at local 06:00 and 18:00.
+- Updated the shared profile, research summaries, search description and Person affiliation based on Jun’s LinkedIn profile and résumés. The introduction leads with biomedical AI research and UIUC ’27. The previous internship is explicitly past work.
+- Reframed the existing metadata-free photo using a larger responsive portrait with a closer crop. Full Profile places the introduction beside the image on desktop and below it on phones.
+- Checked both lighting boundaries, including daylight saving transitions, and verified the old switch area is inert. Checked 20 viewport sizes across Chromium, Firefox and WebKit and tested touch interaction in emulation.

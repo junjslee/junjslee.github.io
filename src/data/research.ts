@@ -20,7 +20,7 @@ export const researchEntries: ResearchEntry[] = [
     venue: 'MGH & Harvard Medical School',
     year: '2026',
     kind: 'Two first-author NeurIPS workshop posters',
-    summary: 'I built BiomeTrail so you can click a connection between a microbe and its host and read the exact sentence behind it. If two studies disagree, you can see both.',
+    summary: 'Two papers could report opposite effects for the same molecule. My first graph made it hard to tell why, so I redesigned BiomeTrail to show each study’s conditions and original passages side by side.',
     links: [{ label: 'BiomeTrail', href: 'https://biometrail.com' }],
     outputs: [
       {
@@ -46,7 +46,7 @@ export const researchEntries: ResearchEntry[] = [
     year: '2026',
     kind: 'First-author publication',
     venue: 'npj Digital Medicine',
-    summary: 'We asked 14 readers to look for signs of pneumoperitoneum on neonatal X-rays. Across 1,750 decisions, we studied when readers caught an AI’s mistakes and when they went along with them.',
+    summary: 'We compared 1,750 decisions by 14 clinicians reading neonatal X-rays. I analyzed how experience shaped their response to correct and incorrect AI recommendations.',
     doi: '10.1038/s41746-026-03399-3',
     links: [
       { label: 'Code', href: 'https://github.com/junjslee/neonatal-ai-reliability' },

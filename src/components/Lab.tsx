@@ -10,7 +10,6 @@ function useDaylight() {
   const [light, setLight] = useState<Light>('night')
 
   useEffect(() => {
-    let nextChange = 0
     let timer: number
     function sync() {
       const now = new Date()
@@ -20,13 +19,9 @@ function useDaylight() {
       if (hour >= 18) boundary.setDate(boundary.getDate() + 1)
       const daytime = hour >= 6 && hour < 18
       boundary.setHours(daytime ? 18 : 6, 0, 0, 0)
-      // Keep a visitor's choice until the next half-day, including across tab switches.
-      if (boundary.getTime() !== nextChange) {
-        setLight(daytime ? 'day' : 'night')
-        nextChange = boundary.getTime()
-      }
+      setLight(daytime ? 'day' : 'night')
       window.clearTimeout(timer)
-      timer = window.setTimeout(sync, nextChange - now.getTime())
+      timer = window.setTimeout(sync, boundary.getTime() - now.getTime())
     }
     sync()
     document.addEventListener('visibilitychange', sync)
@@ -38,7 +33,7 @@ function useDaylight() {
     }
   }, [])
 
-  return { light, toggle: () => setLight(current => current === 'day' ? 'night' : 'day') }
+  return light
 }
 
 function FullProfile({ light, onSwitch }: { light: Light; onSwitch: () => void }) {
@@ -68,7 +63,7 @@ export default function Lab() {
   const [view, setView] = useState<'academic' | 'lab'>()
   const [active, setActive] = useState<Section>(sections[0])
   const [collapsed, setCollapsed] = useState(true)
-  const { light, toggle } = useDaylight()
+  const light = useDaylight()
   const closeButton = useRef<HTMLButtonElement>(null)
   const reopen = useRef<HTMLButtonElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -168,12 +163,7 @@ export default function Lab() {
             </button>
           ))}
         </div>
-        <div className="hud glass">
-          <span><Icon name="pointer" />Click objects to explore</span>
-          <button onClick={toggle} title={light === 'day' ? 'Switch to night' : 'Switch to day'}>
-            <Icon name={light === 'day' ? 'sun' : 'moon'} />{light === 'day' ? 'Day' : 'Night'}
-          </button>
-        </div>
+        <div className="hud glass"><Icon name="pointer" />Click objects to explore</div>
       </div>
       <div className="launcher glass">
         <button className="control" ref={reopen} onClick={() => inspect(active)}><Icon name="panel" />Open Portfolio</button>
