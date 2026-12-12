@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 
 const html = route => readFileSync(`out/${route}index.html`, 'utf8')
@@ -51,13 +51,18 @@ test('presentations have their own section with four posters', () => {
   }
 })
 
-test('the exported profile and browser icons use the new portrait', () => {
+test('the export uses the hiking portrait and face-free icons on every route', () => {
   const person = structuredData(html('')).find(item => item['@type'] === 'Person')
-  assert.equal(new URL(person.image).pathname, '/images/jun_devils_lake.jpg')
-  assert.ok(!readFileSync('out/images/jun_devils_lake.jpg').includes('Exif\0\0'))
-  for (const page of ['', 'research/', 'projects/']) {
-    assert.match(html(page), /rel="icon" href="\/favicon\.ico/)
-    assert.match(html(page), /rel="apple-touch-icon" href="\/apple-touch-icon.png"/)
+  assert.equal(new URL(person.image).pathname, '/images/devils-lake-900.jpg')
+  assert.ok(!readFileSync('out/images/devils-lake-900.jpg').includes('Exif\0\0'))
+  for (const name of ['hero.jpg', 'old_hero.jpg', 'jun_devils_lake.jpg', 'devils-lake-1800.jpg']) {
+    assert.ok(!existsSync('out/images/' + name))
+  }
+  for (const route of ['', 'research/', 'projects/', '404/']) {
+    const page = html(route)
+    assert.match(page, /rel="icon" href="\/sprout.png"/)
+    assert.match(page, /rel="apple-touch-icon" href="\/apple-touch-icon.png\?v=sprout"/)
+    assert.doesNotMatch(page, /old_hero|jun_devils_lake|v=devils-lake/)
   }
   const icon = readFileSync('out/favicon.ico')
   assert.equal(icon.readUInt16LE(2), 1)
@@ -70,5 +75,8 @@ test('the static introduction describes current studies and past research', () =
   assert.match(home, /UIUC ’27/)
   assert.match(home, /Asan Medical Center/)
   assert.match(home, /BiomeTrail/)
-  assert.doesNotMatch(home, /I go by Jun|Research Intern @/)
+  assert.match(home, /Seoul and Saratoga/)
+  assert.match(home, /military service/)
+  assert.match(home, /AI agents/)
+  assert.doesNotMatch(home, /radiology resident|cases it missed|14 clinicians|Research Intern @/i)
 })

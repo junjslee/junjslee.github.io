@@ -69,7 +69,7 @@ export function Profile({ academic = false }: { academic?: boolean }) {
     <header className="profile">
       <div className="identity">
         <div className="portrait">
-          <img src={profile.portrait} alt="" width="200" height="200" />
+          <img src={profile.portrait} alt="Jun on a rocky overlook at Devil’s Lake" width="900" height="1200" />
         </div>
         <div className="intro">
           <h1>{profile.name}</h1>
@@ -77,8 +77,8 @@ export function Profile({ academic = false }: { academic?: boolean }) {
           <p className="studies">{profile.studies}</p>
         </div>
         {academic && <div className="bio">{profile.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>}
+        {!academic && <p className="background">{profile.background}</p>}
       </div>
-      {!academic && <p className="background">{profile.background}</p>}
       <div className="actions">
         {academic ? profile.resumes.map(cv => (
           <a className="resume-link" key={cv.name} href={cv.href} target="_blank" rel="noreferrer">
@@ -100,7 +100,6 @@ export function StaticProfile() {
       <h1>{profile.name}</h1>
       <p>{profile.headline} · {profile.studies}</p>
       {profile.bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      <p>My research includes two NeurIPS 2026 workshop posters and a study of automation bias in neonatal diagnosis published in npj Digital Medicine.</p>
       <nav className="links">
         <Link href="/research/">Research</Link><Link href="/projects/">Projects</Link>
         <ResumeChooser />

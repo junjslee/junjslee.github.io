@@ -3,7 +3,7 @@ import { profile } from '../data/profile'
 export const SITE_URL = 'https://junjslee.github.io'
 export const SITE_NAME = profile.name
 export const SITE_DESCRIPTION =
-  'Junseong Lee studies Finance + Data Science at UIUC. His biomedical AI research spans clinical decision-making at Asan Medical Center and BiomeTrail at Mass General and Harvard Medical School.'
+  'Junseong Lee is a Finance + Data Science student at UIUC working on biomedical AI, knowledge graphs and software for researchers. Explore his publications, projects and experience.'
 /** Landscape card for link previews. A portrait crops badly at 1.91:1. */
 export const SITE_IMAGE = `${SITE_URL}/images/og-card.jpg`
 export const SITE_PORTRAIT = SITE_URL + profile.portrait

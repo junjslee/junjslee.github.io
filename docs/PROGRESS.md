@@ -249,3 +249,10 @@ archived or discarded this sweep — `archive/writing/post-1.md` was added earli
 - Updated the shared profile, research summaries, search description and Person affiliation based on Jun’s LinkedIn profile and résumés. The introduction leads with biomedical AI research and UIUC ’27. The previous internship is explicitly past work.
 - Reframed the existing metadata-free photo using a larger responsive portrait with a closer crop. Full Profile places the introduction beside the image on desktop and below it on phones.
 - Checked both lighting boundaries, including daylight saving transitions, and verified the old switch area is inert. Checked 20 viewport sizes across Chromium, Firefox and WebKit and tested touch interaction in emulation.
+
+### 2026-12-12 — Personal introduction and hiking portrait
+
+- Replaced the study anecdote with an introduction about Jun’s background, education, software work, biomedical AI research, personal interests and music.
+- Switched to a single metadata-free Devil’s Lake web image, framed to keep the overlook and lake visible. There is no expansion control or separate large asset.
+- Replaced the desktop favicon, browser fallback and Apple touch icon with a sprout in a flask. Removed the previous face icons and portraits from the current tree. Historical commits remain intact.
+- Lint, TypeScript, production export and six export tests passed. Verified the portrait in desktop and mobile layouts and checked that Chromium prints the profile on four pages in both Letter and A4.

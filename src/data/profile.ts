@@ -2,13 +2,15 @@ import { channel } from './mixes'
 
 export const profile = {
   name: 'Junseong Lee',
-  portrait: '/images/jun_devils_lake.jpg',
-  headline: 'Biomedical AI research',
+  portrait: '/images/devils-lake-900.jpg',
+  headline: 'Biomedical AI research & software',
   studies: 'Finance + Data Science · UIUC ’27',
-  background: 'Previously at Harvard Medical School, Massachusetts General Hospital, Asan Medical Center and the U.S. Army.',
+  background: 'I grew up in Seoul and Saratoga, California. I build software and study how people use AI in medicine and research.',
   bio: [
-    'At Asan Medical Center, I trained a model to detect signs of bowel perforation on newborns’ X‑rays. A radiology resident helped me identify cases it missed. I then co-designed a study with 14 clinicians to understand when they caught the model’s errors.',
-    'During my research internship at Harvard Medical School and Massachusetts General Hospital, I built BiomeTrail to help researchers compare conflicting findings about gut microbes and trace each claim to its source.',
+    'I grew up in Seoul and Saratoga, California. I’m studying Finance + Data Science at the University of Illinois Urbana-Champaign, with a minor in Computer Science.',
+    'I like building software for people I work with. During my military service in Korea, I wrote an app my battalion used to organize 32 events.',
+    'At Asan Medical Center, I studied how AI influences clinical judgment. At Harvard Medical School and Massachusetts General Hospital, I built BiomeTrail, a knowledge graph that helps researchers explore how gut microbes affect human health.',
+    'I’m interested in how people can check the work of AI agents, especially when writing code or making sense of scientific papers. Outside of work, I play soccer and DJ as SEØNG.',
   ],
   email: 'junseong.lee652@gmail.com',
   links: {
@@ -64,7 +66,7 @@ export const roles: Role[] = [
     dates: 'Feb 2025 – Feb 2026',
     location: 'Seoul, South Korea',
     bullets: [
-      'My model often missed free air in unusual locations on newborns’ X-rays. I adjusted how often those cases appeared in training and saw performance improve on X-rays from 11 other hospitals.',
+      'I developed a model for detecting neonatal pneumoperitoneum and evaluated it on radiographs from 11 hospitals.',
       'I led the modeling and analysis for our study of 1,750 diagnostic decisions, published in npj Digital Medicine. I also built a training sandbox for clinicians.',
       'In a separate project, I combined 3D CT scans and clinical data to model survival after liver transplantation.',
     ],

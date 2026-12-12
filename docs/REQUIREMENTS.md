@@ -12,3 +12,4 @@ Junseong Lee’s portfolio gives researchers, collaborators and recruiters two w
 - Preserve no-JavaScript content, structured data, sitemap, CV, /research/ and /projects/. Avoid a server runtime, accounts and email delivery.
 - Keep Next.js 15 static export, trailing slashes and GitHub Actions deployment to Pages. Verify with lint, build and a real browser.
 - Both views use Research, Experience, Projects, Presentations, Education and Off the Clock in that order. Keep recognitions with Education and omit BUS401, FIN435 and Scroll from the site.
+- The introduction should convey Jun’s background, what he builds, past research and current interests. Keep individual study anecdotes out of the introduction. Use a modest, noninteractive portrait that shows Jun, the rock and the lake. Use the pixel sprout for all icons.

@@ -26,3 +26,7 @@ Use pixel pointers in place of the cyan circles and label the avatar with plain 
 ## Automatic lighting and profile refresh
 
 Remove the manual lighting UI and override logic. Align profile copy with Jun’s LinkedIn and confirmed internship dates. Enlarge the portrait in the drawer and Full Profile while preserving the card list on shorter displays. Verify both time boundaries, mobile, print and public deployment.
+
+## Personal introduction and photo
+
+Replace the clinical case narrative with a personal introduction covering background, work, research and interests. Keep study methods on the research page. Check portrait and icon references across the current repository, static export and mobile. Trim excess background in the display frame, remove metadata and verify desktop and phone layouts. Omit the enlargement option.

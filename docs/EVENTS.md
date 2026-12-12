@@ -20,3 +20,4 @@ Append-only session ledger. Exactly one row per handoff.
 | E13 | 2026-12-12 | Removed hover teasers, rewrote the portfolio in first person, added self-hosted typography and prepared the Interactive Lab release. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
 | E14 | 2026-12-12 | Switched to pixel arrows, a silent local-time lab, the Devil’s Lake portrait and print styling for Full Profile. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
 | E15 | 2026-12-12 | Removed the manual light switch, aligned profile and research copy with LinkedIn, and enlarged the portrait in both views. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
+| E16 | 2026-12-12 | Rewrote the personal introduction, reframed the hiking photo, removed enlargement and retired face icons on all routes. | docs/PROGRESS.md, docs/NEXT_STEPS.md |
